@@ -3,7 +3,7 @@ import re, sys, pathlib
 
 SRC = pathlib.Path('/home/claude/canvas/project/Main.dc.html')
 OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '/home/claude/site')
-MAP = [l.split() for l in pathlib.Path('/tmp/map.txt').read_text().splitlines() if l.strip()]
+MAP = [l.split() for l in pathlib.Path('/home/claude/scripts/assetmap.txt').read_text().splitlines() if l.strip()]
 RUNTIME = pathlib.Path('/home/claude/scripts/runtime.js').read_text()
 
 s = SRC.read_text()
@@ -15,7 +15,7 @@ def assets(t):
     for oid, _sha, ext in MAP:
         t = t.replace('/_blob/' + oid, 'assets/' + oid + '.' + ext)
         t = t.replace('"' + oid + '"', '"' + oid + '.' + ext + '"')
-    return t.replace("'/_blob/'", "'assets/'")
+    return t.replace('/_blob/tour/', 'assets/tour/').replace("'/_blob/'", "'assets/'")
 
 body, script, helmet = assets(body), assets(script), assets(helmet)
 assert '/_blob/' not in body + script + helmet, 'an asset was left unmapped'

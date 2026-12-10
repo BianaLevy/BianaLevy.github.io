@@ -10,16 +10,16 @@ HERO = {
 # (name, claim, proof, big, small)
 STRENGTHS = {
  'en': [('Spec first', 'I spec the features and screens that matter before anything is built.', 'Link Bear and TripPro each have a written product spec that every feature is checked against.', 'Spec', 'before build'),
-        ('Value decides the order', 'I ship in phases, by value. Everything else waits, on purpose.', "Billio doesn't move money. It splits fairly, then hands off to PayBox.", 'v1', 'by value'),
+        ('Value decides the order', 'I ship in phases, by value. Everything else waits, on purpose.', "Billio doesn't move money. It splits fairly; people pay the waiter, or each other, however they like.", 'v1', 'by value'),
         ('Real people test early', 'I hand it to real users early and watch where they stop.', 'A working travel agent reviewed TripPro. His notes reshaped how bookings are handled.', 'Test', 'early, for real'),
-        ('Details are the product', 'Small details decide whether people trust it.', '₪100 split three ways is 33.34 + 33.33 + 33.33, so it always adds up.', '.01', 'every agora'),
-        ('Design for the messy case', 'Real life is not the happy path.', 'A bottle is shared by everyone; a glass goes to whoever ordered it.', '1/n', 'real life'),
+        ('Details are the product', 'Small details decide whether people trust it.', 'A place with several menus opens on the one served right now: business lunch at noon, the bar menu at night.', '12:00', 'the right menu'),
+        ('Design for the messy case', 'Real life is not the happy path.', 'One person had a dish and a half, another had half? The split shows 1½ and ½.', '1½', 'real life'),
         ('I decide, AI builds', 'I write the spec and make every call. AI writes the code.', 'In TripPro the assistant proposes and the traveler approves. The same split I work by.', 'AI', 'builds, I decide')],
  'he': [('אפיון קודם', 'אני מאפיינת את הפיצ׳רים והמסכים החשובים לפני שמשהו נבנה.', 'ל-Link Bear ול-TripPro יש מסמך אפיון כתוב, וכל פיצ׳ר נבדק מולו.', 'Spec', 'לפני שבונים'),
-        ('הערך קובע את הסדר', 'אני משיקה בשלבים, לפי ערך. כל השאר מחכה, בכוונה.', 'Billio לא מעביר כסף. הוא מחלק בהגינות ומעביר ל-PayBox.', 'v1', 'לפי ערך'),
+        ('הערך קובע את הסדר', 'אני משיקה בשלבים, לפי ערך. כל השאר מחכה, בכוונה.', 'Billio לא מעביר כסף. הוא מחלק בהגינות, ומשלמים למלצר או אחד לשני, איך שנוח.', 'v1', 'לפי ערך'),
         ('אנשים אמיתיים בודקים מוקדם', 'אני נותנת למשתמשים אמיתיים לבדוק מוקדם ורואה איפה הם נתקעים.', 'סוכן נסיעות פעיל בדק את TripPro. ההערות שלו שינו את ניהול ההזמנות.', 'Test', 'מוקדם, באמת'),
-        ('הפרטים הם המוצר', 'פרטים קטנים קובעים אם סומכים על המוצר.', '₪100 בין שלושה זה 33.34 + 33.33 + 33.33, אז זה תמיד מסתכם.', '.01', 'כל אגורה'),
-        ('מעצבת למקרה המבולגן', 'החיים האמיתיים הם לא התרחיש האידיאלי.', 'בקבוק מתחלק בין כולם; כוס נרשמת על מי שהזמין.', '1/n', 'החיים עצמם'),
+        ('הפרטים הם המוצר', 'פרטים קטנים קובעים אם סומכים על המוצר.', 'מקום עם כמה תפריטים נפתח בתפריט שמוגש עכשיו: עסקית בצהריים, תפריט בר בערב.', '12:00', 'התפריט הנכון'),
+        ('מעצבת למקרה המבולגן', 'החיים האמיתיים הם לא התרחיש האידיאלי.', 'מישהו אכל מנה וחצי ומישהו חצי? החלוקה מראה 1½ ו-½.', '1½', 'החיים עצמם'),
         ('אני מחליטה, ה-AI בונה', 'אני כותבת את האפיון ומקבלת כל החלטה. ה-AI כותב את הקוד.', 'ב-TripPro העוזר מציע והמטייל מאשר. אותה חלוקה שאני עובדת לפיה.', 'AI', 'בונה, אני מחליטה')],
 }
 
@@ -41,30 +41,30 @@ THINK = {'en': {}, 'he': {}}
 
 THINK['en']['billio'] = dict(
  decision='People split bills in different ways, so Billio meets them where they are. Build the table from the menu as you order, or snap the receipt at the end and let AI read it. Either way, every dish gets an owner before anyone pays.',
- details=[('The split always adds up.', '₪100 between three is 33.34 + 33.33 + 33.33, never 99.99.'),
-          ("A bottle isn't a glass.", 'A bottle is shared by everyone by default; a glass goes to whoever ordered it.'),
+ details=[("The menu that's served now.", 'A place with several menus (business lunch, wine, kids) opens on the one served at this hour.'),
+          ('Shared, but not equally.', 'One person had a dish and a half, another had half? The faces show 1½ and ½, and each pays their part.'),
           ('Happy hour is a question, not a guess.', 'The lower price shows, and the table decides if it applies. Something added after a discount asks whether it gets one too.'),
           ('Hand the phone to the waiter.', 'Waiter view shows one big amount per card, couples together, and “Charged” after each one.'),
-          ('No two Dans.', 'Two people with the same name at a table are asked to tell themselves apart.'),
+          ('No mix-ups over names.', 'Two people with the same name at a table are asked to add a last name or similar.'),
           ('The receipt checks itself.', "If the lines don't add up to the total, it's read again, more carefully.")],
- notyet=['Paying inside the app. Billio splits; PayBox pays.', 'Splitting abroad in two currencies.', 'Regular groups (“our Thursday crew”) with balances that carry over.', "A link to the restaurant's own register, instead of reading menus and receipts."],
- metrics=[('Tables closed with everyone settled', 'The job is done only when everyone has paid back.'),
+ notyet=['Paying inside the app. Billio splits; people pay the waiter directly, or each other with PayBox.', 'Splitting abroad in two currencies.', 'Regular groups (“our Thursday crew”) with balances that carry over.', "A link to the restaurant's own register, instead of reading menus and receipts."],
+ metrics=[('Tables closed with everyone settled', 'The job is done only when everyone has paid.'),
           ('Minutes from bill to settled', 'The pain was the twenty minutes at the end.'),
-          ('Dishes assigned without an edit', 'Shows whether reading and “who had it” work.'),
+          ('Tables where every dish has an owner before paying', 'Shows the table did its job before the bill arrived.'),
           ('Menus and receipts read right the first time', 'A split is only fast if the reading is right.'),
           ('Invites that become a joined guest', 'Billio spreads one table at a time.')])
 THINK['he']['billio'] = dict(
  decision='אנשים מתחלקים בחשבון בדרכים שונות, אז Billio פוגש אותם איפה שהם. בונים את השולחן מהתפריט תוך כדי הזמנה, או מצלמים את הקבלה בסוף וה-AI קורא אותה. בכל מקרה, לכל מנה יש בעלים לפני שמישהו משלם.',
- details=[('החלוקה תמיד מסתכמת.', '₪100 בין שלושה זה 33.34 + 33.33 + 33.33, אף פעם לא 99.99.'),
-          ('בקבוק זה לא כוס.', 'בקבוק מתחלק כברירת מחדל בין כולם; כוס נרשמת על מי שהזמין.'),
+ details=[('התפריט שמוגש עכשיו.', 'מקום עם כמה תפריטים (עסקית, יין, ילדים) נפתח בתפריט שמוגש בשעה הזו.'),
+          ('משותף, אבל לא שווה בשווה.', 'מישהו אכל מנה וחצי ומישהו חצי? הפרצופים מראים 1½ ו-½, וכל אחד משלם את החלק שלו.'),
           ('האפי האוור זו שאלה, לא ניחוש.', 'המחיר המוזל מופיע, והשולחן מחליט אם הוא חל. מה שנוסף אחרי הנחה שואל אם גם הוא מקבל אותה.'),
           ('מעבירים את הטלפון למלצר.', 'תצוגת מלצר: סכום אחד גדול לכל כרטיס, זוגות ביחד, ו״חויב״ אחרי כל אחד.'),
-          ('אין שני דנים.', 'שני אנשים עם אותו שם בשולחן מתבקשים להבדיל ביניהם.'),
+          ('בלי בלבול בשמות.', 'שני אנשים עם אותו שם בשולחן מתבקשים להוסיף שם משפחה או משהו דומה.'),
           ('הקבלה בודקת את עצמה.', 'אם השורות לא מסתכמות לסכום הכולל, היא נקראת שוב, בזהירות.')],
- notyet=['תשלום בתוך האפליקציה. Billio מחלק, PayBox משלם.', 'חלוקה בחו״ל בשני מטבעות.', 'קבוצות קבועות (״החבר׳ה של חמישי״) עם יתרות שעוברות הלאה.', 'חיבור לקופה של המסעדה, במקום לקרוא תפריטים וקבלות.'],
- metrics=[('שולחנות שנסגרו כשכולם שילמו', 'העבודה נגמרת רק כשכולם החזירו.'),
+ notyet=['תשלום בתוך האפליקציה. Billio מחלק; משלמים ישירות למלצר, או אחד לשני ב-PayBox.', 'חלוקה בחו״ל בשני מטבעות.', 'קבוצות קבועות (״החבר׳ה של חמישי״) עם יתרות שעוברות הלאה.', 'חיבור לקופה של המסעדה, במקום לקרוא תפריטים וקבלות.'],
+ metrics=[('שולחנות שנסגרו כשכולם שילמו', 'העבודה נגמרת רק כשכולם שילמו.'),
           ('דקות מהחשבון ועד שכולם מסודרים', 'הכאב היה עשרים הדקות בסוף.'),
-          ('מנות ששויכו בלי תיקון', 'מראה אם הקריאה ו״מי אכל״ עובדים.'),
+          ('שולחנות שבהם לכל מנה יש בעלים לפני התשלום', 'מראה שהשולחן עשה את העבודה לפני שהגיע החשבון.'),
           ('תפריטים וקבלות שנקראו נכון בפעם הראשונה', 'חלוקה מהירה רק כשהקריאה נכונה.'),
           ('הזמנות שהפכו לאורח שהצטרף', 'Billio מתפשט שולחן אחרי שולחן.')])
 
@@ -132,5 +132,45 @@ CONTACT = {
  'en': dict(cTitle="Let's build something<br>people trust.", cSub='Happy to walk you through any of these products, live.'),
  'he': dict(cTitle='בואו נבנה משהו<br>שאנשים סומכים עליו.', cSub='אשמח להראות לכם כל אחד מהמוצרים, בשיחה חיה.'),
 }
-PRODLEAD = {'en': 'Each one starts with a real problem. Open a product to see the journey, the system behind it, the decisions, and a short video.',
-            'he': 'כל אחד מתחיל מבעיה אמיתית. בכל מוצר: המסע, המערכת שמאחוריו, ההחלטות וסרטון קצר.'}
+PRODLEAD = {'en': 'Each one starts with a real problem. Open a product for a tour, the system behind it, the decisions, and a short video.',
+            'he': 'כל אחד מתחיל מבעיה אמיתית. בכל מוצר: סיור, המערכת שמאחוריו, ההחלטות וסרטון קצר.'}
+
+# Product tour: taken from each app's own in-app tour (Billio "How it works", TripPro "מה אפשר לעשות כאן").
+def _b(i):
+    return {'light': f'tour/billio-he-light-{i}.jpg', 'dark': f'tour/billio-he-dark-{i}.jpg', 'en_light': f'tour/billio-en-light-{i}.jpg', 'en_dark': f'tour/billio-en-dark-{i}.jpg'}
+def _t(i):
+    return {'light': f'tour/trippro-light-{i}.jpg', 'dark': f'tour/trippro-dark-{i}.jpg'}
+TOUR = {
+ 'billio': [
+  (_b(0), ('Open a table', 'פותחים שולחן'), ('Pick the restaurant from the places near you, or search by name. If it has a menu online, it loads on its own.', 'בוחרים את המסעדה מהמקומות הקרובים או מחפשים בשם. אם יש לה תפריט ברשת, הוא נטען לבד.'),
+   ("Nearby places come first, because you're already at the table. The menu starts loading the moment you pick.", 'המקומות הקרובים קודם, כי כבר יושבים בשולחן. התפריט מתחיל להיטען ברגע שבוחרים.')),
+  (_b(1), ('Everyone joins', 'כולם נכנסים'), ('Friends scan the QR, tap a WhatsApp link or type a 4-digit code. No phone? Add them by name, by hand.', 'החברים סורקים QR, לוחצים על קישור בוואטסאפ או מקלידים קוד של 4 ספרות. למי שבלי טלפון מוסיפים שם ידנית.'),
+   ('No app and no sign-up: an anonymous account, so nobody at the table is left out of the split.', 'בלי אפליקציה ובלי הרשמה: חשבון אנונימי, כדי שאף אחד בשולחן לא יישאר מחוץ לחלוקה.')),
+  (_b(2), ('The menu comes to you', 'התפריט מגיע לבד'), ('Found the menu online? Share the link straight to Billio and a table opens with the whole menu ready. You can also paste a link or photograph the menu, then order with a tap.', 'מצאתם את התפריט באינטרנט? משתפים את הקישור ישר ל-Billio, ונפתח שולחן עם כל התפריט מוכן. אפשר גם להדביק קישור או לצלם את התפריט, ואז מזמינים בלחיצה.'),
+   ('Menus come from wherever they live. Pages built in JavaScript are opened in a real browser on the server and read by AI.', 'התפריט מגיע מאיפה שהוא נמצא. עמודים שבנויים ב-JavaScript נפתחים בדפדפן אמיתי בשרת ונקראים ב-AI.')),
+  (_b(3), ('Just the receipt? That works too', 'רק חשבונית? גם זה עובד'), ("Don't want to order through the app? At the end of the meal, photograph the receipt, every line is read for you, and you tag who had each one.", 'לא רוצים להזמין דרך האפליקציה? בסוף הארוחה מצלמים את החשבונית, כל השורות נקראות לבד, ומסמנים ליד כל שורה מי אכל.'),
+   ('Two ways in, because some tables only care about the bill at the very end.', 'שתי דרכים, כי יש שולחנות שמעניין אותם רק החשבון בסוף.')),
+  (_b(4), ('Who had what', 'מי אכל מה'), ('Tap a dish and pick who had it. Ordered it more than once? It stays one row, and each order remembers who it was for.', 'לוחצים על מנה ובוחרים מי אכל. הזמנתם אותה יותר מפעם אחת? היא נשארת בשורה אחת, וכל הזמנה זוכרת למי היא.'),
+   ('Real tables are messy, so sharing is flexible, and every phone sees each change within a second.', 'שולחנות אמיתיים מבולגנים, אז החלוקה גמישה, וכל טלפון רואה כל שינוי תוך שנייה.')),
+  (_b(5), ('Tip, and who pays what', 'טיפ, ומי משלם כמה'), ('Pick a tip and everyone sees their amount. Whoever paid for the table can get paid back with PayBox.', 'בוחרים טיפ, וכל אחד רואה כמה הוא משלם. מי ששילם על כולם יכול לקבל החזר ב-PayBox.'),
+   ('The tip can be set per person, because not everyone wants to leave the same tip.', 'אפשר לקבוע טיפ לכל אחד, כי לא כולם רוצים להשאיר את אותו טיפ.')),
+  (_b(6), ('Settle the bill', 'סגירת חשבון'), ('One amount per person, then “Card” or “Cash”. Leaving early? Pay here and your share is locked. At the end, slide to close the table; everything is deleted after 12 hours.', 'סכום אחד לכל אחד, ואז ״אשראי״ או ״מזומן״. יוצאים מוקדם? משלמים כאן, והחלק שלכם ננעל. בסוף מחליקים לסגירת השולחן, והכל נמחק אחרי 12 שעות.'),
+   ('Privacy by default: a bill is a moment, not a record.', 'פרטיות כברירת מחדל: חשבון הוא רגע, לא רשומה.')),
+ ],
+ 'trippro': [
+  (_t(0), ('A smart plan in a minute', 'לו״ז חכם בדקה'), ("Hi, I'm the Pro! Tell me where and when, and I'll build you a whole trip, day by day.", 'היי, אני המקצוען! תגידו לי לאן ומתי, ואבנה לכם טיול שלם, יום אחרי יום.'),
+   ("The AI suggests; Google verifies. A place that is closed at the planned hour doesn't enter the plan.", 'ה-AI מציע, גוגל מאמת. מקום שסגור בשעה המתוכננת לא נכנס לתוכנית.')),
+  (_t(1), ('A route that makes sense on foot', 'מסלול שהגיוני ללכת בו'), ("I order each day so you walk less, and if something doesn't fit, I'll suggest a nearby alternative.", 'אני מסדר כל יום כך שתלכו מעט, ואם משהו לא מתאים, אציע לכם חלופה קרובה.'),
+   ('Days are built in walking order, with meals at meal times and travel times between stops.', 'הימים נבנים בסדר הליכה, עם ארוחות בשעות ארוחה וזמני נסיעה בין התחנות.')),
+  (_t(2), ('Save places from Google Maps', 'שומרים מקומות מגוגל מפות'), ("Seen a great place? Share it to me from Google Maps and I'll save it in the right trip.", 'ראיתם מקום שווה? שתפו אותו אליי מגוגל מפות, ואשמור אותו בטיול הנכון.'),
+   ('Planning starts long before the trip, so saving a place has to work from wherever people find it.', 'התכנון מתחיל הרבה לפני הטיול, אז שמירת מקום צריכה לעבוד מכל מקום שבו מוצאים אותו.')),
+  (_t(3), ('The trip hub', 'מרכז הטיול'), ("Flights, hotel, insurance and documents in one place, and I'll remind you before anything important.", 'טיסות, מלון, ביטוח ומסמכים אצלי במקום אחד, ואזכיר לכם לפני כל דבר חשוב.'),
+   ('One place for everything the trip produces, so nobody digs through email at the airport.', 'מקום אחד לכל מה שהטיול מייצר, כדי שאף אחד לא יחפש במייל בשדה התעופה.')),
+  (_t(4), ('Traveling together', 'מטיילים ביחד'), ('Going with friends? Everyone sees the same trip and comments, and I work out who pays back whom.', 'נוסעים עם חברים? כולם רואים את אותו טיול, מגיבים, ואני עושה את החשבון מי מחזיר למי.'),
+   ('Roles were defined before the screens: owner, editor and viewer, and how a viewer asks for more.', 'התפקידים הוגדרו לפני המסכים: בעלים, עורך וצופה, ואיך צופה מבקש יותר.')),
+  (_t(5), ('Ask me, on any screen', 'שאלו אותי, בכל מסך'), ("I'm always in the corner: ask, add a place, move a day or find a restaurant nearby.", 'אני תמיד בפינה: לשאול, להוסיף מקום, להזיז יום או למצוא מסעדה קרובה.'),
+   ('It can propose changes to the plan, but nothing changes until an owner or editor approves.', 'הוא יכול להציע שינויים בתוכנית, אבל שום דבר לא משתנה עד שבעלים או עורך מאשרים.')),
+  (_t(6), ('On the road, too', 'גם בדרך עצמה'), ("Raining? I have a backup plan. And you'll find the trip even without a signal.", 'יורד גשם? יש לי תוכנית חלופית. ואת הטיול תמצאו גם בלי רשת.'),
+   ('A plan has to survive the real day: weather, closed places and no signal.', 'תוכנית צריכה לשרוד את היום האמיתי: מזג אוויר, מקומות סגורים ובלי קליטה.')),
+ ],
+}
