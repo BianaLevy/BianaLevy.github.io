@@ -73,7 +73,7 @@ THINK['en']['linkbear'] = dict(
  details=[('Recipes scale.', 'Change the servings and the amounts update. No servings written? AI estimates them. A recipe with dough, filling and cream opens in tabs.'),
           ('Where to watch, in Israel.', 'Only on the services you pay for, with trailers that actually play in Israel.'),
           ('Found in Hebrew or English.', 'Films and shows are found by either title, and search finds meaning, not just words.'),
-          ('Share a picture, get the page.', 'Share a perfume photo and AI finds its page; no page means the photo becomes the card.'),
+          ('A Maps link becomes a place.', 'Share a place from Google Maps and it is saved as a place, with its name, category and tags.'),
           ("You see what it's doing.", 'A new card shows each step (saved, reading, summarizing) instead of a spinner.'),
           ('Nothing breaks quietly.', "Saved offline, sent when you're back. Expired Instagram images refresh themselves. The same link isn't saved twice.")],
  notyet=["A browser extension. Phones come first, because that's where people save.", 'Reminders (“you saved this a month ago”).', 'Public collections anyone can follow.', 'Price alerts for saved products.'],
@@ -87,7 +87,7 @@ THINK['he']['linkbear'] = dict(
  details=[('מתכונים מתכווננים.', 'משנים את מספר המנות והכמויות מתעדכנות. לא כתוב לכמה מנות? ה-AI מעריך. מתכון עם בצק, מילוי וקרם נפתח בלשוניות.'),
           ('איפה לצפות, בישראל.', 'רק בשירותים שאתם משלמים עליהם, עם טריילרים שבאמת עובדים בישראל.'),
           ('נמצא בעברית או באנגלית.', 'סרטים וסדרות נמצאים בכל אחד מהשמות, והחיפוש מוצא משמעות, לא רק מילים.'),
-          ('משתפים תמונה, מקבלים את העמוד.', 'משתפים תמונה של בושם וה-AI מוצא את העמוד שלו. אין עמוד? התמונה עצמה הופכת לכרטיס.'),
+          ('קישור ממפות הופך למקום.', 'משתפים מקום מגוגל מפות והוא נשמר כמקום, עם שם, קטגוריה ותגיות.'),
           ('רואים מה קורה.', 'כרטיס חדש מראה כל שלב (נשמר, קורא, מסכם) במקום גלגל טעינה.'),
           ('שום דבר לא נשבר בשקט.', 'נשמר בלי אינטרנט ונשלח כשהחיבור חוזר. תמונות אינסטגרם שפג תוקפן מתחדשות לבד. אותו קישור לא נשמר פעמיים.')],
  notyet=['תוסף לדפדפן. הטלפון קודם, כי שם אנשים שומרים.', 'תזכורות (״שמרת את זה לפני חודש״).', 'אוספים ציבוריים שכל אחד יכול לעקוב אחריהם.', 'התראות מחיר על מוצרים שנשמרו.'],
@@ -129,17 +129,19 @@ THINK['he']['trippro'] = dict(
           ('טיולים משותפים עם 2+ מצביעים', 'טיול הוא החלטה קבוצתית.')])
 
 CONTACT = {
- 'en': dict(cTitle="Let's build something<br>people trust.", cSub='Happy to walk you through any of these products, live.'),
- 'he': dict(cTitle='בואו נבנה משהו<br>שאנשים סומכים עליו.', cSub='אשמח להראות לכם כל אחד מהמוצרים, בשיחה חיה.'),
+ 'en': dict(cTitle="Let's build something<br>people trust.", cSub=''),
+ 'he': dict(cTitle='בואו נבנה משהו<br>שאנשים סומכים עליו.', cSub=''),
 }
 PRODLEAD = {'en': 'Each one starts with a real problem. Open a product for a tour, the system behind it, the decisions, and a short video.',
             'he': 'כל אחד מתחיל מבעיה אמיתית. בכל מוצר: סיור, המערכת שמאחוריו, ההחלטות וסרטון קצר.'}
 
 # Product tour: taken from each app's own in-app tour (Billio "How it works", TripPro "מה אפשר לעשות כאן").
 def _b(i):
-    return {'light': f'tour/billio-he-light-{i}.jpg', 'dark': f'tour/billio-he-dark-{i}.jpg', 'en_light': f'tour/billio-en-light-{i}.jpg', 'en_dark': f'tour/billio-en-dark-{i}.jpg'}
+    d = {'light': f'tour/billio-he-light-{i}.jpg', 'dark': f'tour/billio-he-dark-{i}.jpg', 'en_light': f'tour/billio-en-light-{i}.jpg', 'en_dark': f'tour/billio-en-dark-{i}.jpg'}
+    d.update({'v_' + k: v.replace('.jpg', '.mp4') for k, v in list(d.items())}); return d
 def _t(i):
-    return {'light': f'tour/trippro-light-{i}.jpg', 'dark': f'tour/trippro-dark-{i}.jpg'}
+    d = {'light': f'tour/trippro-light-{i}.jpg', 'dark': f'tour/trippro-dark-{i}.jpg'}
+    d.update({'v_' + k: v.replace('.jpg', '.mp4') for k, v in list(d.items())}); return d
 TOUR = {
  'billio': [
   (_b(0), ('Open a table', 'פותחים שולחן'), ('Pick the restaurant from the places near you, or search by name. If it has a menu online, it loads on its own.', 'בוחרים את המסעדה מהמקומות הקרובים או מחפשים בשם. אם יש לה תפריט ברשת, הוא נטען לבד.'),
