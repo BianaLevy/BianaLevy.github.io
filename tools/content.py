@@ -4,7 +4,7 @@ HERO = {
  'en': dict(identity='Think in systems, design for people.',
             lead="I'm a Product Manager who sweats the decisions behind every screen. I took three products from a real-life mess to working software: I wrote the specs, designed the features and the screens, tested with real people and directed AI to build them."),
  'he': dict(identity='חושבת במערכות, מעצבת לאנשים.',
-            lead='אני מנהלת מוצר שמתעכבת על ההחלטות שמאחורי כל מסך. לקחתי שלושה מוצרים מבלגן אמיתי לתוכנה שעובדת: כתבתי את האפיונים, עיצבתי את הפיצ׳רים והמסכים, בדקתי עם אנשים אמיתיים והנחיתי AI לבנות אותם.'),
+            lead='אני מנהלת מוצר שמקפידה על כל החלטה שמאחורי המסכים. לקחתי שלושה מוצרים מבלגן אמיתי לתוכנה שעובדת: כתבתי את האפיונים, עיצבתי את הפיצ׳רים והמסכים, בדקתי עם אנשים אמיתיים והנחיתי AI לבנות אותם.'),
 }
 
 # (name, claim, proof, big, small)
@@ -12,13 +12,13 @@ STRENGTHS = {
  'en': [('Spec first', 'I spec the features and screens that matter before anything is built.', 'Link Bear and TripPro each have a written product spec that every feature is checked against.', 'Spec', 'before build'),
         ('Value decides the order', 'I ship in phases, by value. Everything else waits, on purpose.', "Billio doesn't move money. It splits fairly; people pay the waiter, or each other, however they like.", 'v1', 'by value'),
         ('Real people test early', 'I hand it to real users early and watch where they stop.', 'A working travel agent reviewed TripPro. His notes reshaped how bookings are handled.', 'Test', 'early, for real'),
-        ('Details are the product', 'Small details decide whether people trust it.', 'A place with several menus opens on the one served right now: business lunch at noon, the bar menu at night.', '12:00', 'the right menu'),
+        ('Details are the product', 'Small details decide whether people trust it.', 'A place with several menus opens on the one served right now: business lunch at noon, the bar menu at night.', '', 'down to the detail'),
         ('Design for the messy case', 'Real life is not the happy path.', 'One person had a dish and a half, another had half? The split shows 1½ and ½.', '1½', 'real life'),
         ('I decide, AI builds', 'I write the spec and make every call. AI writes the code.', 'In TripPro the assistant proposes and the traveler approves. The same split I work by.', 'AI', 'builds, I decide')],
  'he': [('אפיון קודם', 'אני מאפיינת את הפיצ׳רים והמסכים החשובים לפני שמשהו נבנה.', 'ל-Link Bear ול-TripPro יש מסמך אפיון כתוב, וכל פיצ׳ר נבדק מולו.', 'Spec', 'לפני שבונים'),
         ('הערך קובע את הסדר', 'אני משיקה בשלבים, לפי ערך. כל השאר מחכה, בכוונה.', 'Billio לא מעביר כסף. הוא מחלק בהגינות, ומשלמים למלצר או אחד לשני, איך שנוח.', 'v1', 'לפי ערך'),
         ('אנשים אמיתיים בודקים מוקדם', 'אני נותנת למשתמשים אמיתיים לבדוק מוקדם ורואה איפה הם נתקעים.', 'סוכן נסיעות פעיל בדק את TripPro. ההערות שלו שינו את ניהול ההזמנות.', 'Test', 'מוקדם, באמת'),
-        ('הפרטים הם המוצר', 'פרטים קטנים קובעים אם סומכים על המוצר.', 'מקום עם כמה תפריטים נפתח בתפריט שמוגש עכשיו: עסקית בצהריים, תפריט בר בערב.', '12:00', 'התפריט הנכון'),
+        ('הפרטים הם המוצר', 'פרטים קטנים קובעים אם סומכים על המוצר.', 'מקום עם כמה תפריטים נפתח בתפריט שמוגש עכשיו: עסקית בצהריים, תפריט בר בערב.', '', 'עד הפרט האחרון'),
         ('מעצבת למקרה המבולגן', 'החיים האמיתיים הם לא התרחיש האידיאלי.', 'מישהו אכל מנה וחצי ומישהו חצי? החלוקה מראה 1½ ו-½.', '1½', 'החיים עצמם'),
         ('אני מחליטה, ה-AI בונה', 'אני כותבת את האפיון ומקבלת כל החלטה. ה-AI כותב את הקוד.', 'ב-TripPro העוזר מציע והמטייל מאשר. אותה חלוקה שאני עובדת לפיה.', 'AI', 'בונה, אני מחליטה')],
 }
@@ -176,3 +176,15 @@ TOUR = {
    ('A plan has to survive the real day: weather, closed places and no signal.', 'תוכנית צריכה לשרוד את היום האמיתי: מזג אוויר, מקומות סגורים ובלי קליטה.')),
  ],
 }
+
+def _l(i):
+    d = {'light': f'tour/linkbear-light-{i}.jpg', 'dark': f'tour/linkbear-dark-{i}.jpg'}
+    d.update({'v_' + k: v.replace('.jpg', '.mp4') for k, v in list(d.items())}); return d
+TOUR['linkbear'] = [
+  (_l(0), ('Save from anywhere', 'שומרים מכל מקום'), ('', ''), ('Saving has to take one tap, or people go back to WhatsApp.', 'שמירה חייבת להיות בלחיצה אחת, אחרת חוזרים לוואטסאפ.')),
+  (_l(1), ('AI sorts it', 'ה-AI עושה סדר'), ('', ''), ("Showing each step instead of a spinner tells people it's working, and what it's doing.", 'להראות כל שלב במקום גלגל טעינה אומר לאנשים שזה עובד, ומה בדיוק קורה.')),
+  (_l(2), ('A recipe becomes a recipe card', 'מתכון הופך לכרטיס מתכון'), ('', ''), ('A saved recipe is only useful if you can cook from it, so the card is built for the kitchen.', 'מתכון שמור שווה משהו רק אם אפשר לבשל ממנו, אז הכרטיס בנוי למטבח.')),
+  (_l(3), ('Where to watch', 'איפה לצפות'), ('', ''), ("The question isn't what it is. It's where I can watch it tonight.", 'השאלה היא לא מה זה, אלא איפה אפשר לראות את זה הערב.')),
+  (_l(4), ('Search by meaning', 'מוצאים לפי משמעות'), ('', ''), ('People remember what something was about, not what it was called.', 'אנשים זוכרים על מה זה היה, לא איך זה נקרא.')),
+  (_l(5), ('A shared space', 'מרחב משותף'), ('', ''), ("A shared space uses the owner's categories, so two people don't end up with two ways of sorting.", 'מרחב משותף משתמש בקטגוריות של הבעלים, כדי ששני אנשים לא יגיעו לשתי שיטות מיון.')),
+]

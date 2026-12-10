@@ -9,7 +9,7 @@ const OUT = '/home/claude/shots/clips';
     await r.page.reload({ waitUntil: 'domcontentloaded' }); const page = r.page; await page.waitForTimeout(4000);
     await slow(page);
     const tabs = page.getByRole('tab');
-    for (let i = 0; i < 7; i++) { await tabs.nth(i).click(); console.log(theme, i, await clip(page, `${OUT}/trippro-${theme}-${i}.mp4`, 4)); }
+    for (let i = 0; i < 7; i++) { await tabs.nth(i).click(); await page.waitForTimeout(3200); console.log(theme, i, await clip(page, `${OUT}/trippro-${theme}-${i}.mp4`, 4)); }
     await r.context.close();
   }
   await browser.close();
