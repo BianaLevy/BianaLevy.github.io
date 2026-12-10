@@ -93,10 +93,10 @@ const STEPS = [
        <span class="chip pchip pop" style="${d(3000)}">🍝 מתכונים</span><span class="chip pop" style="${d(3250)}">#פסטה</span><span class="chip pop" style="${d(3450)}">#מהיר</span><span class="chip pop" style="${d(3650)}">#צמחוני</span>
      </div>
    </div>`],
- ['מתכון הופך לכרטיס מתכון', 'משנים את מספר המנות והכמויות מתעדכנות לבד. מתכון עם כמה חלקים נפתח בלשוניות.',
+ ['מתכון הופך לכרטיס מתכון', 'משנים את מספר המנות והכמויות מומרות לבד. מתכון עם כמה חלקים מתחלק ללשוניות, ו״מצב בישול״ משאיר את המסך דלוק.',
   `<div class="card" style="padding:16px">
      <div style="font-weight:800;font-size:17px">פסטה ברוטב עגבניות</div>
-     <div style="display:flex;gap:6px;margin-top:10px"><span class="chip pchip">רוטב</span><span class="chip">פסטה</span><span class="chip">הגשה</span></div>
+     <div style="display:flex;gap:6px;margin-top:10px"><span class="chip tabA">הכול · 6</span><span class="chip">פסטה · 2</span><span class="chip tabB">רוטב · 4</span></div><style>.tabA{animation:tOff .3s 3000ms forwards;background:var(--priSoft);color:var(--pri);font-weight:700}.tabB{animation:tOn .3s 3000ms forwards}@keyframes tOff{to{background:var(--chip);color:var(--ink);font-weight:500}}@keyframes tOn{to{background:var(--priSoft);color:var(--pri);font-weight:700}}</style>
      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:8px 10px;border-radius:12px;background:var(--chip)">
        <span style="font-weight:700;font-size:14px">מנות</span>
        <span style="display:flex;align-items:center;gap:12px;position:relative"><b style="width:30px;height:30px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center">−</b>
@@ -104,8 +104,12 @@ const STEPS = [
          <b style="width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;position:relative">+<span class="finger" style="${d(800)};top:10px;inset-inline-start:8px">👆</span></b></span>
      </div>
      ${[['גרם פסטה','200','400'],['עגבניות בשלות','3','6'],['כפות שמן זית','2','4'],['שיני שום','2','4']].map(([t,a,b])=>`<div style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px"><span style="position:relative;display:inline-block;min-width:36px;font-weight:800;color:var(--pri)"><span class="swapA">${a}</span><span class="swapB" style="position:absolute;inset-inline-start:0">${b}</span></span><span>${t}</span></div>`).join('')}
+     <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:10px 12px;border-radius:12px;border:1px solid var(--line)">
+       <span><span style="display:block;font-weight:700;font-size:14px">🍳 מצב בישול</span><span style="display:block;font-size:11.5px;color:var(--muted)">המסך לא יכבה בזמן שמבשלים</span></span>
+       <span style="width:44px;height:26px;border-radius:99px;background:var(--line);position:relative" class="sw"><i style="position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)"></i></span>
+     </div>
    </div>
-   <style>.swapA{animation:outA .35s 1700ms forwards}.swapB{opacity:0;transform:translateY(8px);animation:inB .35s 1750ms forwards}@keyframes outA{to{opacity:0;transform:translateY(-8px)}}@keyframes inB{to{opacity:1;transform:none}}</style>`],
+   <style>.sw{animation:swOn .3s 2300ms forwards}.sw i{animation:knob .3s 2300ms forwards}@keyframes swOn{to{background:var(--pri)}}@keyframes knob{to{inset-inline-start:21px}}.swapA{animation:outA .35s 1700ms forwards}.swapB{opacity:0;transform:translateY(8px);animation:inB .35s 1750ms forwards}@keyframes outA{to{opacity:0;transform:translateY(-8px)}}@keyframes inB{to{opacity:1;transform:none}}</style>`],
  ['סרטים וסדרות, עם כל המידע', 'כל סרט או סדרה מועשרים לבד: טריילר שעובד בישראל, ציון IMDb, מספר פרקים, ואיפה לצפות בשירותים שיש לכם.',
   `<div class="card" style="overflow:hidden">
      <div style="height:150px;background:linear-gradient(160deg,#1E2A4A,#3A1C4F);position:relative;display:grid;place-items:center">

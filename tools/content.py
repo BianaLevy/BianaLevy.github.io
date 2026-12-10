@@ -10,16 +10,16 @@ HERO = {
 # (name, claim, proof, big, small)
 STRENGTHS = {
  'en': [('Spec first', 'I spec the features and screens that matter before anything is built.', 'Link Bear and TripPro each have a written product spec that every feature is checked against.', 'Spec', 'before build'),
-        ('Value decides the order', 'I ship in phases, by value. Everything else waits, on purpose.', "Billio doesn't move money. It splits fairly; people pay the waiter, or each other, however they like.", 'v1', 'by value'),
+        ('Value decides the order', 'I ship in phases, by value. Everything else waits.', "Billio doesn't move money. It splits fairly; people pay the waiter, or each other, however they like.", 'v1', 'by value'),
         ('Real people test early', 'I hand it to real users early and watch where they stop.', 'A working travel agent reviewed TripPro. His notes reshaped how bookings are handled.', 'Test', 'early, for real'),
         ('Details are the product', 'Small details decide whether people trust it.', 'A place with several menus opens on the one served right now: business lunch at noon, the bar menu at night.', '', 'down to the detail'),
         ('Design for the messy case', 'Real life is not the happy path.', 'One person had a dish and a half, another had half? The split shows 1½ and ½.', '1½', 'real life'),
         ('I decide, AI builds', 'I write the spec and make every call. AI writes the code.', 'In TripPro the assistant proposes and the traveler approves. The same split I work by.', 'AI', 'builds, I decide')],
  'he': [('אפיון קודם', 'אני מאפיינת את הפיצ׳רים והמסכים החשובים לפני שמשהו נבנה.', 'ל-Link Bear ול-TripPro יש מסמך אפיון כתוב, וכל פיצ׳ר נבדק מולו.', 'Spec', 'לפני שבונים'),
-        ('הערך קובע את הסדר', 'אני משיקה בשלבים, לפי ערך. כל השאר מחכה, בכוונה.', 'Billio לא מעביר כסף. הוא מחלק בהגינות, ומשלמים למלצר או אחד לשני, איך שנוח.', 'v1', 'לפי ערך'),
+        ('הערך קובע את הסדר', 'אני משיקה בשלבים, לפי ערך. כל השאר מחכה.', 'Billio לא מעביר כסף. הוא מחלק בהגינות, ומשלמים למלצר או אחד לשני, איך שנוח.', 'v1', 'לפי ערך'),
         ('אנשים אמיתיים בודקים מוקדם', 'אני נותנת למשתמשים אמיתיים לבדוק מוקדם ורואה איפה הם נתקעים.', 'סוכן נסיעות פעיל בדק את TripPro. ההערות שלו שינו את ניהול ההזמנות.', 'Test', 'מוקדם, באמת'),
         ('הפרטים הם המוצר', 'פרטים קטנים קובעים אם סומכים על המוצר.', 'מקום עם כמה תפריטים נפתח בתפריט שמוגש עכשיו: עסקית בצהריים, תפריט בר בערב.', '', 'עד הפרט האחרון'),
-        ('מעצבת למקרה המבולגן', 'החיים האמיתיים הם לא התרחיש האידיאלי.', 'מישהו אכל מנה וחצי ומישהו חצי? החלוקה מראה 1½ ו-½.', '1½', 'החיים עצמם'),
+        ('מעצבת למקרה המבולגן', 'במציאות, דברים לא תמיד הולכים לפי התסריט.', 'מישהו אכל מנה וחצי ומישהו חצי? החלוקה מראה 1½ ו-½.', '1½', 'החיים עצמם'),
         ('אני מחליטה, ה-AI בונה', 'אני כותבת את האפיון ומקבלת כל החלטה. ה-AI כותב את הקוד.', 'ב-TripPro העוזר מציע והמטייל מאשר. אותה חלוקה שאני עובדת לפיה.', 'AI', 'בונה, אני מחליטה')],
 }
 
@@ -70,7 +70,7 @@ THINK['he']['billio'] = dict(
 
 THINK['en']['linkbear'] = dict(
  decision='Saving has to take one tap, or people go back to WhatsApp. So the effort moved to after the save: a recipe becomes a recipe card, a film becomes a watch card, and a place becomes a place.',
- details=[('Recipes scale.', 'Change the servings and the amounts update. No servings written? AI estimates them. A recipe with dough, filling and cream opens in tabs.'),
+ details=[('Recipes built for the kitchen.', 'Change the servings and the amounts convert. A recipe in parts (dough, filling, cream) opens in tabs, and cooking mode keeps the screen on.'),
           ('Where to watch, in Israel.', 'Only on the services you pay for, with trailers that actually play in Israel.'),
           ('Found in Hebrew or English.', 'Films and shows are found by either title, and search finds meaning, not just words.'),
           ('A Maps link becomes a place.', 'Share a place from Google Maps and it is saved as a place, with its name, category and tags.'),
@@ -84,7 +84,7 @@ THINK['en']['linkbear'] = dict(
           ('Shared spaces with 2+ active members', 'Couples and friends are the growth loop.')])
 THINK['he']['linkbear'] = dict(
  decision='שמירה חייבת להיות בלחיצה אחת, אחרת חוזרים לוואטסאפ. אז המאמץ עבר לשלב שאחרי השמירה: מתכון הופך לכרטיס מתכון, סרט לכרטיס צפייה, ומקום למקום.',
- details=[('מתכונים מתכווננים.', 'משנים את מספר המנות והכמויות מתעדכנות. לא כתוב לכמה מנות? ה-AI מעריך. מתכון עם בצק, מילוי וקרם נפתח בלשוניות.'),
+ details=[('מתכונים שבנויים למטבח.', 'משנים את מספר המנות והכמויות מומרות. מתכון עם כמה חלקים (בצק, מילוי, קרם) נפתח בלשוניות, ו״מצב בישול״ משאיר את המסך דלוק.'),
           ('איפה לצפות, בישראל.', 'רק בשירותים שאתם משלמים עליהם, עם טריילרים שבאמת עובדים בישראל.'),
           ('נמצא בעברית או באנגלית.', 'סרטים וסדרות נמצאים בכל אחד מהשמות, והחיפוש מוצא משמעות, לא רק מילים.'),
           ('קישור ממפות הופך למקום.', 'משתפים מקום מגוגל מפות והוא נשמר כמקום, עם שם, קטגוריה ותגיות.'),
@@ -183,7 +183,7 @@ def _l(i):
 TOUR['linkbear'] = [
   (_l(0), ('Save from anywhere', 'שומרים מכל מקום'), ('', ''), ('Saving has to take one tap, or people go back to WhatsApp.', 'שמירה חייבת להיות בלחיצה אחת, אחרת חוזרים לוואטסאפ.')),
   (_l(1), ('AI sorts it', 'ה-AI עושה סדר'), ('', ''), ("Showing each step instead of a spinner tells people it's working, and what it's doing.", 'להראות כל שלב במקום גלגל טעינה אומר לאנשים שזה עובד, ומה בדיוק קורה.')),
-  (_l(2), ('A recipe becomes a recipe card', 'מתכון הופך לכרטיס מתכון'), ('', ''), ('A saved recipe is only useful if you can cook from it, so the card is built for the kitchen.', 'מתכון שמור שווה משהו רק אם אפשר לבשל ממנו, אז הכרטיס בנוי למטבח.')),
+  (_l(2), ('A recipe becomes a recipe card', 'מתכון הופך לכרטיס מתכון'), ('', ''), ('A saved recipe is only useful if you can cook from it: amounts that convert, a tab for each part, and a screen that stays on.', 'מתכון שמור שווה משהו רק אם אפשר לבשל ממנו: כמויות שמומרות, לשונית לכל חלק ומסך שלא נכבה.')),
   (_l(3), ('Films and shows, enriched', 'סרטים וסדרות, עם כל המידע'), ('', ''), ('A saved title enriches itself: trailer, IMDb score, number of episodes, and where to watch it tonight.', 'כותר שנשמר מועשר לבד: טריילר, ציון IMDb, מספר פרקים, ואיפה אפשר לראות אותו הערב.')),
   (_l(4), ('Search by meaning', 'מוצאים לפי משמעות'), ('', ''), ('People remember what something was about, not what it was called.', 'אנשים זוכרים על מה זה היה, לא איך זה נקרא.')),
   (_l(5), ('A shared space', 'מרחב משותף'), ('', ''), ("A shared space uses the owner's categories, so two people don't end up with two ways of sorting.", 'מרחב משותף משתמש בקטגוריות של הבעלים, כדי ששני אנשים לא יגיעו לשתי שיטות מיון.')),
