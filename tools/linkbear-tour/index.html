@@ -106,7 +106,7 @@ const STEPS = [
      ${[['גרם פסטה','200','400'],['עגבניות בשלות','3','6'],['כפות שמן זית','2','4'],['שיני שום','2','4']].map(([t,a,b])=>`<div style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px"><span style="position:relative;display:inline-block;min-width:36px;font-weight:800;color:var(--pri)"><span class="swapA">${a}</span><span class="swapB" style="position:absolute;inset-inline-start:0">${b}</span></span><span>${t}</span></div>`).join('')}
    </div>
    <style>.swapA{animation:outA .35s 1700ms forwards}.swapB{opacity:0;transform:translateY(8px);animation:inB .35s 1750ms forwards}@keyframes outA{to{opacity:0;transform:translateY(-8px)}}@keyframes inB{to{opacity:1;transform:none}}</style>`],
- ['סרט או סדרה? יודעים איפה לצפות', 'רק בשירותים שיש לכם, עם טריילר שעובד בישראל וציון IMDb.',
+ ['סרטים וסדרות, עם כל המידע', 'כל סרט או סדרה מועשרים לבד: טריילר שעובד בישראל, ציון IMDb, מספר פרקים, ואיפה לצפות בשירותים שיש לכם.',
   `<div class="card" style="overflow:hidden">
      <div style="height:150px;background:linear-gradient(160deg,#1E2A4A,#3A1C4F);position:relative;display:grid;place-items:center">
        <span class="pop" style="${d(1900)};width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:22px;color:#1E2A4A;box-shadow:0 0 0 0 rgba(255,255,255,.5);animation:pop .45s 1900ms forwards,ring 1.6s 2.4s infinite">▶</span>
@@ -114,10 +114,10 @@ const STEPS = [
      </div>
      <div style="padding:14px 16px 16px">
        <div style="font-weight:800;font-size:17px">דרמה בריטית בשישה פרקים</div>
-       <div style="font-size:13px;color:var(--muted);margin-top:3px">סדרה · 2025 · דרמה</div>
+       <div style="font-size:13px;color:var(--muted);margin-top:3px">סדרה · 2025 · דרמה</div><div class="in" style="${d(300)};font-size:11.5px;font-weight:700;color:var(--pri);margin-top:8px">✨ הועשר אוטומטית</div>
        <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap">
          <span class="chip pop" style="${d(500)};background:#F5C518;color:#111;font-weight:800">IMDb 8.2</span>
-         <span class="chip pop" style="${d(900)}">אצלכם ב-<b>Netflix</b></span>
+         <span class="chip pop" style="${d(800)}">📺 6 פרקים</span><span class="chip pop" style="${d(1100)}">▶ טריילר</span><span class="chip pop" style="${d(1400)}">אצלכם ב-<b>Netflix</b></span>
        </div>
      </div>
    </div>

@@ -184,7 +184,7 @@ TOUR['linkbear'] = [
   (_l(0), ('Save from anywhere', 'שומרים מכל מקום'), ('', ''), ('Saving has to take one tap, or people go back to WhatsApp.', 'שמירה חייבת להיות בלחיצה אחת, אחרת חוזרים לוואטסאפ.')),
   (_l(1), ('AI sorts it', 'ה-AI עושה סדר'), ('', ''), ("Showing each step instead of a spinner tells people it's working, and what it's doing.", 'להראות כל שלב במקום גלגל טעינה אומר לאנשים שזה עובד, ומה בדיוק קורה.')),
   (_l(2), ('A recipe becomes a recipe card', 'מתכון הופך לכרטיס מתכון'), ('', ''), ('A saved recipe is only useful if you can cook from it, so the card is built for the kitchen.', 'מתכון שמור שווה משהו רק אם אפשר לבשל ממנו, אז הכרטיס בנוי למטבח.')),
-  (_l(3), ('Where to watch', 'איפה לצפות'), ('', ''), ("The question isn't what it is. It's where I can watch it tonight.", 'השאלה היא לא מה זה, אלא איפה אפשר לראות את זה הערב.')),
+  (_l(3), ('Films and shows, enriched', 'סרטים וסדרות, עם כל המידע'), ('', ''), ('A saved title enriches itself: trailer, IMDb score, number of episodes, and where to watch it tonight.', 'כותר שנשמר מועשר לבד: טריילר, ציון IMDb, מספר פרקים, ואיפה אפשר לראות אותו הערב.')),
   (_l(4), ('Search by meaning', 'מוצאים לפי משמעות'), ('', ''), ('People remember what something was about, not what it was called.', 'אנשים זוכרים על מה זה היה, לא איך זה נקרא.')),
   (_l(5), ('A shared space', 'מרחב משותף'), ('', ''), ("A shared space uses the owner's categories, so two people don't end up with two ways of sorting.", 'מרחב משותף משתמש בקטגוריות של הבעלים, כדי ששני אנשים לא יגיעו לשתי שיטות מיון.')),
 ]
